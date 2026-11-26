@@ -1,0 +1,257 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #27263a;
+    background: #f5f4fb;
+}
+
+.hero {
+    padding: 48px 20px 58px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #29264e, #6258a6);
+}
+
+.mark {
+    display: inline-grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 14px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.14);
+    font-family: Georgia, serif;
+    font-size: 42px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: #9389df;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero .eyebrow {
+    color: #d4d0ff;
+}
+
+.hero h1 {
+    margin: 8px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 46px);
+}
+
+.subtitle {
+    margin: 10px auto 0;
+    color: #e1def8;
+    line-height: 1.6;
+}
+
+.container {
+    width: min(850px, 92%);
+    margin: -25px auto 40px;
+    position: relative;
+}
+
+.quote-panel, .history-section {
+    padding: 30px;
+    border: 1px solid #e8e5f2;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 12px 35px rgba(45, 39, 85, .08);
+}
+
+.quote-panel {
+    text-align: center;
+}
+
+.quote-mark {
+    height: 55px;
+    color: #8175d5;
+    font-family: Georgia, serif;
+    font-size: 85px;
+    line-height: 1;
+}
+
+.quote-panel h2 {
+    margin: 12px 0 8px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.hint {
+    color: #77758c;
+    line-height: 1.6;
+}
+
+.primary-button {
+    margin-top: 15px;
+    padding: 14px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #655ac4;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #5045a9;
+}
+
+.primary-button span {
+    margin-left: 8px;
+}
+
+.history-section {
+    margin-top: 24px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.count {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #f0effb;
+    color: #6258a6;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.history-list {
+    display: grid;
+    gap: 13px;
+}
+
+.history-card {
+    position: relative;
+    padding: 19px 20px;
+    border: 1px solid #ebe9f4;
+    border-radius: 13px;
+    background: #fbfaff;
+}
+
+.small-quote {
+    color: #8c82d9;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: .8;
+}
+
+.quote-text {
+    margin: 8px 0 12px;
+    color: #38364d;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.author {
+    margin: 0;
+    color: #655ac4;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.date {
+    margin: 9px 0 0;
+    color: #9693a5;
+    font-size: 11px;
+}
+
+.empty-state {
+    padding: 35px 15px;
+    border: 1px dashed #d9d5eb;
+    border-radius: 13px;
+    text-align: center;
+    color: #77758c;
+}
+
+.empty-state div {
+    font-size: 35px;
+}
+
+.empty-state h3 {
+    margin-bottom: 6px;
+    color: #39374e;
+}
+
+.empty-state p {
+    margin-top: 0;
+    font-size: 13px;
+}
+
+.clear-form {
+    margin-top: 18px;
+    text-align: right;
+}
+
+.clear-button {
+    padding: 9px 14px;
+    border: 1px solid #ddd9ee;
+    border-radius: 8px;
+    background: white;
+    color: #655ac4;
+    cursor: pointer;
+}
+
+.clear-button:hover {
+    background: #f3f1fc;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.message.success {
+    color: #25633b;
+    background: #e8f5eb;
+}
+
+.message.error {
+    color: #9c2929;
+    background: #fdeaea;
+}
+
+footer {
+    padding: 25px 15px;
+    color: #858196;
+    text-align: center;
+    font-size: 12px;
+}
+
+@media (max-width: 520px) {
+    .hero {
+        padding: 38px 16px 48px;
+    }
+
+    .quote-panel, .history-section {
+        padding: 21px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+}

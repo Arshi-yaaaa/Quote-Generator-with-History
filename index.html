@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator with History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <div class="mark">❝</div>
+        <p class="eyebrow">A LITTLE INSPIRATION, EVERY DAY</p>
+        <h1>Quote Generator</h1>
+        <p class="subtitle">Discover a fresh thought and keep the words that inspire you.</p>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="quote-panel">
+            <p class="eyebrow">YOUR NEXT THOUGHT</p>
+            <div class="quote-mark">“</div>
+            <h2>Ready for a little inspiration?</h2>
+            <p class="hint">Click below to fetch a random quote from the external quote service.</p>
+            <form method="POST" action="{{ url_for('new_quote') }}">
+                <button class="primary-button" type="submit">Generate New Quote <span>→</span></button>
+            </form>
+        </section>
+
+        <section class="history-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SAVED IN THIS SESSION AND BEYOND</p>
+                    <h2>Quote History</h2>
+                </div>
+                <span class="count">{{ history|length }} saved</span>
+            </div>
+
+            {% if history %}
+                <div class="history-list">
+                    {% for item in history %}
+                    <article class="history-card">
+                        <div class="small-quote">“</div>
+                        <p class="quote-text">{{ item.quote }}</p>
+                        <p class="author">— {{ item.author }}</p>
+                        <p class="date">{{ item.created_at }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+                <form method="POST" action="{{ url_for('clear_history') }}" class="clear-form"
+                      onsubmit="return confirm('Are you sure you want to clear your quote history?');">
+                    <button class="clear-button" type="submit">Clear History</button>
+                </form>
+            {% else %}
+                <div class="empty-state">
+                    <div>📖</div>
+                    <h3>No quotes saved yet</h3>
+                    <p>Generate your first quote and it will appear here.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>Built with Python Flask, an external Quotes API, and SQLite.</footer>
+</body>
+</html>
